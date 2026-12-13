@@ -1,0 +1,85 @@
+/* Doodlet support pages — shared styles. No JS, no web fonts, no tracking. */
+
+:root {
+  --bg: #ebf5ee;
+  --surface: #ffffff;
+  --text: #283044;
+  --muted: #6b7280;
+  --accent: #78a1bb;
+  --line: #d9e2dc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #283044;
+    --surface: #333c52;
+    --text: #ebf5ee;
+    --muted: #a3b0c2;
+    --accent: #9dc0d6;
+    --line: #3f4a63;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 20px 80px;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+        "PingFang TC", "Noto Sans TC", sans-serif;
+}
+
+.wrap { max-width: 720px; margin: 0 auto; }
+
+header.site {
+  padding: 48px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+h1 { font-size: 28px; line-height: 1.4; margin: 0 0 8px; }
+h2 { font-size: 19px; margin: 36px 0 8px; }
+a { color: var(--accent); }
+
+.updated { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+
+/* Language switch: pure CSS via :target.
+   English is shown by default; #zh comes first in the page so that
+   "#zh:target ~ #en" can hide English when 繁體中文 is selected. */
+nav.langs { margin: 0 0 28px; display: flex; gap: 8px; flex-wrap: wrap; }
+nav.langs a {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+#zh { display: none; }
+#zh:target { display: block; }
+#zh:target ~ #en { display: none; }
+
+footer.site {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Contact page form button */
+a.button {
+  display: inline-block;
+  padding: 0.6em 1.4em;
+  border-radius: 999px;
+  background: #78a1bb;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+a.button:hover { opacity: 0.85; }
