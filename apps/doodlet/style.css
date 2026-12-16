@@ -1,4 +1,5 @@
-/* Doodlet support pages — shared styles. No JS, no web fonts, no tracking. */
+/* Doodlet 官方網站的共用樣式。刻意寫得很簡單：沒有 JS、沒有外部字型、
+   沒有追蹤碼，一份 CSS 配幾個 HTML 就能整包丟上任何靜態空間。 */
 
 :root {
   --bg: #ebf5ee;
@@ -28,7 +29,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Helvetica Neue",
-        "PingFang TC", "Noto Sans TC", sans-serif;
+        "Hiragino Sans", "Noto Sans TC", "Noto Sans JP", sans-serif;
 }
 
 .wrap { max-width: 720px; margin: 0 auto; }
@@ -37,19 +38,23 @@ header.site {
   padding: 48px 0 24px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 32px;
+}
+
+header.site a.brand {
   font-size: 22px;
   font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
 }
 
 h1 { font-size: 28px; line-height: 1.4; margin: 0 0 8px; }
 h2 { font-size: 19px; margin: 36px 0 8px; }
+p, li { color: var(--text); }
 a { color: var(--accent); }
 
 .updated { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
 
-/* Language switch: pure CSS via :target.
-   English is shown by default; #zh comes first in the page so that
-   "#zh:target ~ #en" can hide English when 繁體中文 is selected. */
+/* 語言切換：純 CSS，靠 :target 切換顯示，不需要 JS */
 nav.langs { margin: 0 0 28px; display: flex; gap: 8px; flex-wrap: wrap; }
 nav.langs a {
   padding: 5px 12px;
@@ -60,9 +65,10 @@ nav.langs a {
   font-size: 14px;
 }
 
-#zh { display: none; }
-#zh:target { display: block; }
-#zh:target ~ #en { display: none; }
+section.lang { display: none; }
+section.lang:target { display: block; }
+/* 沒有指定語言時顯示第一個（日文） */
+body:not(:has(section.lang:target)) section.lang:first-of-type { display: block; }
 
 footer.site {
   margin-top: 56px;
@@ -72,13 +78,26 @@ footer.site {
   font-size: 14px;
 }
 
-/* Contact page form button */
+.draft {
+  background: #fff4cc;
+  color: #6b4e00;
+  border: 1px solid #e6d089;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 0 0 28px;
+  font-size: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  .draft { background: #4a3f18; color: #f3e4b5; border-color: #6d5c28; }
+}
+
+/* 聯絡頁的「填寫聯絡表單」按鈕 */
 a.button {
   display: inline-block;
   padding: 0.6em 1.4em;
   border-radius: 999px;
-  background: #78a1bb;
-  color: #ffffff;
+  background: #78A1BB;
+  color: #FFFFFF;
   text-decoration: none;
   font-weight: 600;
 }

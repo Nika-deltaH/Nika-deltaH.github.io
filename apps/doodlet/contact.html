@@ -1,25 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact · 聯絡我們 — Doodlet</title>
+<title>お問い合わせ — Doodlet</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
-<header class="site">Doodlet</header>
+<header class="site"><a class="brand" href="index.html">Doodlet</a></header>
 <nav class="langs">
-  <a href="#en" hreflang="en">English</a><a href="#zh" hreflang="zh-Hant">繁體中文</a>
+  <a href="#ja">日本語</a><a href="#zh">繁體中文</a><a href="#en">English</a>
 </nav>
+<!--
+  聯絡表單：App 共用的 Google 表單。表單還沒建，下面三個按鈕的網址先放佔位字 GOOGLE_FORM_URL。
+  建好表單後：
+  1. 在 Google 表單右上角「⋮」→「取得預先填入的連結」，在「哪一個 App」那題選 Doodlet，
+     按「取得連結」，複製出來的網址會長得像
+     https://docs.google.com/forms/d/e/<表單ID>/viewform?usp=pp_url&entry.123456789=Doodlet
+  2. 把下面三個 GOOGLE_FORM_URL 都換成那個網址（使用者打開表單時，App 欄位就已經選好 Doodlet）。
+  App 本身只連到這一頁（contact.html），不直接連表單：以後換表單只要改這裡，不用發新版 App。
+-->
+<section class="lang" id="ja" lang="ja">
+<h1>お問い合わせ</h1>
+<p class="updated">最終更新：2026-12-13</p>
+<p>不具合のご報告・ご要望・その他のお問い合わせは、以下までご連絡ください。</p>
+<h2>お問い合わせフォーム</h2>
+<p><a class="button" href="GOOGLE_FORM_URL">フォームに入力する</a></p>
+<h2>メール</h2>
+<p><a href="mailto:yrshih@primategames.com">yrshih@primategames.com</a></p>
+<h2>お問い合わせの際にあると助かる情報</h2>
+<ul>
+  <li>お使いの端末（Mac / iPad / iPhone）と OS のバージョン</li>
+  <li>Doodlet のバージョン（アプリ内「設定 → Doodlet について」に表示されます）</li>
+  <li>どんな操作をしたときに、何が起きたか</li>
+</ul>
+<p>返信までに数日いただく場合があります。あらかじめご了承ください。</p>
+</section>
 <section class="lang" id="zh" lang="zh-Hant">
 <h1>聯絡我們</h1>
 <p class="updated">最後更新：2026-12-13</p>
 <p>回報問題、功能建議或其他詢問，歡迎透過以下方式聯絡。</p>
-<h2>支援表單</h2>
-<p><a class="button" href="https://forms.gle/kQLN2TEyfonyBYx59">填寫支援表單</a></p>
+<h2>聯絡表單</h2>
+<p><a class="button" href="GOOGLE_FORM_URL">填寫聯絡表單</a></p>
 <h2>電子郵件</h2>
-<p>yrshih★primategames.com<br><small>（寄信時請把 ★ 換成 @）</small></p>
+<p><a href="mailto:yrshih@primategames.com">yrshih@primategames.com</a></p>
 <h2>來信時若能附上以下資訊會很有幫助</h2>
 <ul>
   <li>使用的裝置（Mac / iPad / iPhone）與系統版本</li>
@@ -32,10 +57,10 @@
 <h1>Contact</h1>
 <p class="updated">Last updated: 2026-12-13</p>
 <p>For bug reports, feature requests, or any other questions, get in touch below.</p>
-<h2>Support form</h2>
-<p><a class="button" href="https://forms.gle/kQLN2TEyfonyBYx59">Fill out the support form</a></p>
+<h2>Contact form</h2>
+<p><a class="button" href="GOOGLE_FORM_URL">Fill out the contact form</a></p>
 <h2>Email</h2>
-<p>yrshih★primategames.com<br><small>(replace ★ with @ when you write to us)</small></p>
+<p><a href="mailto:yrshih@primategames.com">yrshih@primategames.com</a></p>
 <h2>Helpful things to include</h2>
 <ul>
   <li>Your device (Mac / iPad / iPhone) and OS version</li>
@@ -45,8 +70,9 @@
 <p>Replies may take a few days. Thanks for your patience.</p>
 </section>
 <footer class="site">
-  <p>Doodlet · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> ·
-     <a href="content-policy.html">Content</a> · <a href="contact.html">Contact</a></p>
+  <p>Doodlet · <a href="index.html">About</a> · <a href="terms.html">Terms</a> ·
+     <a href="privacy.html">Privacy</a> · <a href="content-policy.html">Content</a> ·
+     <a href="contact.html">Contact</a></p>
 </footer>
 </div>
 </body>
