@@ -38,6 +38,11 @@ button:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}
 .row svg{width:32px;height:32px;flex:none}
 .row input{flex:1;accent-color:#36e377;height:28px}
 #setPanel .icon{width:52px;height:52px;align-self:center}
+#askPanel{flex-direction:column;gap:14px;min-width:min(70vw,300px)}
+#askPanel strong{font:700 clamp(26px,5vh,34px)/1 var(--pix);color:var(--deep);letter-spacing:.04em}
+#askPanel .row{gap:14px}
+.txt{min-width:104px;height:56px;padding:0 18px;border-radius:12px;font:700 22px/1 var(--pix);letter-spacing:.04em}
+.txt.no{background:#dde2ea;color:var(--deep)}
 /* 手機直拿時（或 App 不跟著轉）：整個遊戲轉 90 度，直接用橫向畫面玩，把手機往左轉就是正的 */
 @media (orientation:portrait) and (pointer:coarse){
   #stage,#menu{inset:auto;top:0;left:0;width:100vh;width:var(--fh,100dvh);height:var(--fw,100vw);transform-origin:0 0;transform:translateX(var(--fw,100vw)) rotate(90deg)}
@@ -65,8 +70,13 @@ button:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}
 </div>
   <div id="menu" hidden>
   <div class="panel" id="pausePanel">
+    <button id="restartBtn" class="icon" aria-label="重來"><svg><use href="#i-again"/></svg></button>
     <button id="resumeBtn" class="icon" aria-label="繼續"><svg><use href="#i-play"/></svg></button>
     <button id="setBtn" class="icon" aria-label="設定"><svg><use href="#i-gear"/></svg></button>
+  </div>
+  <div class="panel" id="askPanel" hidden role="alertdialog" aria-label="Restart?">
+    <strong>Restart?</strong>
+    <div class="row"><button id="yesBtn" class="icon txt">Yes</button><button id="noBtn" class="icon txt no">No</button></div>
   </div>
   <div class="panel" id="setPanel" hidden>
     <label class="row"><svg aria-hidden="true"><use href="#i-music"/></svg><input id="volMusic" type="range" min="0" max="100" step="5" aria-label="音樂音量"></label>
@@ -85,7 +95,7 @@ const COLS={base:20,food:16,farm:16,ind:16};
 
 const cv=document.getElementById('game'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
 const $=id=>document.getElementById(id);
-const startEl=$('start'),againBtn=$('again'),pauseBtn=$('pauseBtn'),menu=$('menu'),pausePanel=$('pausePanel'),setPanel=$('setPanel'),volMusic=$('volMusic'),volSfx=$('volSfx');
+const startEl=$('start'),againBtn=$('again'),pauseBtn=$('pauseBtn'),menu=$('menu'),pausePanel=$('pausePanel'),setPanel=$('setPanel'),askPanel=$('askPanel'),volMusic=$('volMusic'),volSfx=$('volSfx');
 
 const sp=(sheet,i,x,y)=>{const c=COLS[sheet];ctx.drawImage(IMG[sheet],(i%c)*18,Math.floor(i/c)*18,18,18,Math.round(x),Math.round(y),18,18)};
 const tile=(i,x,y)=>sp('base',i,x,y);
@@ -249,7 +259,8 @@ function goFull(){
   try{const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;
     if(rq&&!document.fullscreenElement){const pr=rq.call(el);pr&&pr.then&&pr.then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})}}catch(e){}
 }
-function pause(){if(state!=='run')return;state='pause';holding=false;pausePanel.hidden=false;setPanel.hidden=true;AU.el&&AU.el.pause();ui()}
+function panel(p){pausePanel.hidden=p!==pausePanel;setPanel.hidden=p!==setPanel;askPanel.hidden=p!==askPanel}
+function pause(){if(state!=='run')return;state='pause';holding=false;panel(pausePanel);AU.el&&AU.el.pause();ui()}
 function resume(){if(state!=='pause')return;state='run';last=performance.now();ui();audioInit();stage.focus({preventScroll:true})}
 
 function press(){
@@ -269,8 +280,12 @@ document.addEventListener('pointerdown',e=>{
 });
 const tap=(el,f)=>el.addEventListener('click',e=>{e.stopPropagation();f()});
 tap(pauseBtn,pause);tap($('resumeBtn'),resume);
-tap($('setBtn'),()=>{pausePanel.hidden=true;setPanel.hidden=false});
-tap($('backBtn'),()=>{setPanel.hidden=true;pausePanel.hidden=false});
+tap($('setBtn'),()=>panel(setPanel));
+tap($('backBtn'),()=>panel(pausePanel));
+// 重來：先問 Restart?，Yes 直接從頭開始跑，No 回暫停視窗
+tap($('restartBtn'),()=>{panel(askPanel);$('noBtn').focus({preventScroll:true})});
+tap($('noBtn'),()=>{panel(pausePanel);$('restartBtn').focus({preventScroll:true})});
+tap($('yesBtn'),()=>{if(state!=='pause')return;begin();last=performance.now();audioInit();if(AU.el){try{AU.el.currentTime=0}catch(e){}}stage.focus({preventScroll:true})});
 tap(againBtn,()=>{audioInit();press();release()});
 volMusic.value=SET.music;volSfx.value=SET.sfx;
 volMusic.addEventListener('input',()=>{SET.music=+volMusic.value;applyVol();saveSet()});
@@ -283,7 +298,7 @@ const unlock=e=>{if(e.target&&e.target.closest&&e.target.closest('#menu'))return
 addEventListener('pointerup',unlock);addEventListener('touchend',unlock,{passive:true});addEventListener('pointercancel',release);
 const JUMPKEYS=['Space','ArrowUp','KeyW','Enter'];
 addEventListener('keydown',e=>{
-  if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();state==='run'?pause():state==='pause'&&!setPanel.hidden?(setPanel.hidden=true,pausePanel.hidden=false):resume();return}
+  if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();state==='run'?pause():state==='pause'&&(!setPanel.hidden||!askPanel.hidden)?panel(pausePanel):resume();return}
   if(JUMPKEYS.includes(e.code)&&!(e.target&&e.target.tagName==='INPUT')&&!(e.target&&e.target.tagName==='BUTTON'&&state==='pause')){e.preventDefault();if(!e.repeat){audioInit();press()}}
 });
 addEventListener('keyup',e=>{if(JUMPKEYS.includes(e.code))release()});
