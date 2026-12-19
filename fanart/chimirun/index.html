@@ -26,7 +26,7 @@ button:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}
 .icon{display:grid;place-items:center}
 .icon svg{display:block}
 /* 每個圖示用自己的大小（1 點＝1 格遊戲像素），按鈕裡上下左右置中 */
-.ic-pause{width:calc(var(--gp)*8);height:calc(var(--gp)*8)}.ic-play{width:calc(var(--gp)*6);height:calc(var(--gp)*12)}.ic-gear{width:calc(var(--gp)*10);height:calc(var(--gp)*10)}.ic-again{width:calc(var(--gp)*14);height:calc(var(--gp)*16)}.ic-back{width:calc(var(--gp)*7);height:calc(var(--gp)*9)}.ic-music{width:calc(var(--gp)*11);height:calc(var(--gp)*9)}.ic-sound{width:calc(var(--gp)*11);height:calc(var(--gp)*9)}.ic-tempo{width:calc(var(--gp)*9);height:calc(var(--gp)*8)}
+.ic-pause{width:calc(var(--gp)*8);height:calc(var(--gp)*8)}.ic-play{width:calc(var(--gp)*6);height:calc(var(--gp)*12)}.ic-gear{width:calc(var(--gp)*10);height:calc(var(--gp)*10)}.ic-again{width:calc(var(--gp)*14);height:calc(var(--gp)*16)}.ic-back{width:calc(var(--gp)*7);height:calc(var(--gp)*9)}.ic-music{width:calc(var(--gp)*11);height:calc(var(--gp)*9)}.ic-sound{width:calc(var(--gp)*11);height:calc(var(--gp)*9)}
 /* 白色像素風：方塊、缺角外框（用 4 個方向的硬陰影畫）、下方一格硬陰影 */
 /* --gp＝遊戲放大後的 1 格像素（由 resize 設定），外框 2 格 */
 .px{--o:calc(var(--gp,2px)*2);background:#fff;color:var(--deep);border-radius:0;
@@ -56,10 +56,6 @@ button.px:active{transform:translateY(2px);box-shadow:0 calc(var(--o)*-1) 0 0 va
 .pxr::-moz-range-track{height:calc(var(--gp)*3);background:linear-gradient(to right,#36e377 var(--p,50%),#fff var(--p,50%));box-shadow:0 calc(var(--gp)*-2) 0 var(--deep),0 calc(var(--gp)*2) 0 var(--deep),calc(var(--gp)*-2) 0 0 var(--deep),calc(var(--gp)*2) 0 0 var(--deep)}
 .pxr::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(--gp)*4);height:calc(var(--gp)*8);margin-top:calc(var(--gp)*-2.5);background:#fff;border:0;border-radius:0;box-shadow:0 calc(var(--gp)*-2) 0 var(--deep),0 calc(var(--gp)*2) 0 var(--deep),calc(var(--gp)*-2) 0 0 var(--deep),calc(var(--gp)*2) 0 0 var(--deep),0 calc(var(--gp)*4) 0 rgba(0,0,0,.28)}
 .pxr::-moz-range-thumb{width:calc(var(--gp)*4);height:calc(var(--gp)*8);background:#fff;border:0;border-radius:0;box-shadow:0 calc(var(--gp)*-2) 0 var(--deep),0 calc(var(--gp)*2) 0 var(--deep),calc(var(--gp)*-2) 0 0 var(--deep),calc(var(--gp)*2) 0 0 var(--deep),0 calc(var(--gp)*4) 0 rgba(0,0,0,.28)}
-/* 開關：方形小開關、靠右；外框和分隔線都是遊戲 2 格 */
-.row input.sw{-webkit-appearance:none;appearance:none;flex:0 0 auto;width:calc(var(--gp)*14);height:calc(var(--gp)*6);margin:0 calc(var(--gp)*3) 0 auto;padding:0;border:0;border-radius:0;background:#dde2ea;position:relative;cursor:pointer;box-shadow:0 calc(var(--gp)*-2) 0 var(--deep),0 calc(var(--gp)*2) 0 var(--deep),calc(var(--gp)*-2) 0 0 var(--deep),calc(var(--gp)*2) 0 0 var(--deep)}
-.row input.sw::after{content:"";position:absolute;top:0;left:0;width:calc(var(--gp)*6);height:calc(var(--gp)*6);background:#fff;box-shadow:calc(var(--gp)*2) 0 0 var(--deep)}
-.row input.sw:checked{background:#36e377}.row input.sw:checked::after{left:calc(var(--gp)*8);box-shadow:calc(var(--gp)*-2) 0 0 var(--deep)}
 /* 手機直拿時（或 App 不跟著轉）：整個遊戲轉 90 度，直接用橫向畫面玩，把手機往左轉就是正的 */
 @media (orientation:portrait) and (pointer:coarse){
   #stage,#menu{inset:auto;top:0;left:0;width:100vh;width:var(--fh,100dvh);height:var(--fw,100vw);transform-origin:0 0;transform:translateX(var(--fw,100vw)) rotate(90deg)}
@@ -78,7 +74,6 @@ button.px:active{transform:translateY(2px);box-shadow:0 calc(var(--o)*-1) 0 0 va
   <symbol id="i-back" viewBox="0 0 7 9"><path fill="currentColor" shape-rendering="crispEdges" d="M4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/></symbol>
   <symbol id="i-music" viewBox="0 0 11 9"><path fill="currentColor" shape-rendering="crispEdges" d="M3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1z"/></symbol>
   <symbol id="i-sound" viewBox="0 0 11 9"><path fill="currentColor" shape-rendering="crispEdges" d="M4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM8 7h1v1h-1zM4 8h1v1h-1z"/></symbol>
-  <symbol id="i-tempo" viewBox="0 0 9 8"><path fill="currentColor" shape-rendering="crispEdges" d="M0 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM5 7h1v1h-1z"/></symbol>
 </svg>
 <div id="stage" tabindex="0" aria-label="ChimiRun 遊戲畫面，點一下或按空白鍵跳">
   <canvas id="game"></canvas>
@@ -99,7 +94,6 @@ button.px:active{transform:translateY(2px);box-shadow:0 calc(var(--o)*-1) 0 0 va
   <div class="panel px" id="setPanel" hidden>
     <label class="row"><svg class="ic-music" aria-hidden="true"><use href="#i-music"/></svg><input id="volMusic" class="pxr" type="range" min="0" max="100" step="5" aria-label="音樂音量"></label>
     <label class="row"><svg class="ic-sound" aria-hidden="true"><use href="#i-sound"/></svg><input id="volSfx" class="pxr" type="range" min="0" max="100" step="5" aria-label="音效音量"></label>
-    <label class="row"><svg class="ic-tempo" aria-hidden="true"><use href="#i-tempo"/></svg><input id="tempoSw" class="sw" type="checkbox" role="switch" aria-label="音樂隨時間加快"></label>
     <button id="backBtn" class="icon px" aria-label="返回"><svg class="ic-back"><use href="#i-back"/></svg></button>
   </div>
 </div>
@@ -204,8 +198,9 @@ function loadBest(d){
 function saveBest(){try{localStorage.setItem('runner-best',best)}catch(e){}}
 
 // 設定：音樂、音效音量（存在這台裝置上）
-const SET={music:60,sfx:80,tempo:true};
+const SET={music:60,sfx:80};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('chimirun-settings')||'{}'))}catch(e){}
+delete SET.tempo;
 function saveSet(){try{localStorage.setItem('chimirun-settings',JSON.stringify(SET))}catch(e){}}
 
 // 聲音：音效用 Web Audio 即時合成（方波、三角波）；音樂是同資料夾的 bgm.mp3（ChimiPicnic），用 audio 元素串流循環播放
@@ -215,9 +210,7 @@ function audioInit(){
   try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
   if(!AU.el){
     // 音樂直接用 audio 元素播放，不接進 Web Audio：iPhone 上接進去常常會變成沒聲音
-    try{AU.el=new Audio('bgm.mp3');AU.el.loop=true;AU.el.preload='auto';AU.el.setAttribute('playsinline','');
-      // 加速播放時保持音高不變（各瀏覽器的名字不同，三個都設）
-      AU.el.preservesPitch=true;AU.el.mozPreservesPitch=true;AU.el.webkitPreservesPitch=true}catch(e){AU.el=null}
+    try{AU.el=new Audio('bgm.mp3');AU.el.loop=true;AU.el.preload='auto';AU.el.setAttribute('playsinline','')}catch(e){AU.el=null}
   }
   if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume()}
   else{
@@ -226,22 +219,6 @@ function audioInit(){
   }
   applyVol();bgmPlay();
 }
-// 音樂隨時間加快（兩段）：
-// 開場到 2 分鐘維持 1 倍；2 分鐘到音樂播完第一輪之間，每秒加 0.0012 倍（很緩）；
-// 第一輪播完之後改成每秒加 0.004 倍（比較陡），最多 1.5 倍。每一局音樂都從頭播。
-function bgmRate(){
-  if(!AU.el)return;
-  const ct=AU.el.currentTime||0;
-  if(state==='run'&&!AU.looped&&ct+1<(AU.lastCt||0)){AU.looped=true;AU.loopAt=run;AU.loopRate=rate1(run)}
-  AU.lastCt=ct;
-  let r=1;
-  if(SET.tempo&&state!=='ready'&&state!=='over'){
-    r=AU.looped?Math.min(1.5,AU.loopRate+(run-AU.loopAt)*0.004):rate1(run);
-  }
-  const q=Math.round(r*100)/100;
-  if(Math.abs((AU.el.playbackRate||1)-q)>0.001){try{AU.el.playbackRate=q}catch(e){}}
-}
-function rate1(t){return Math.min(1.5,1+Math.max(0,t-120)*0.0012)}
 function bgmPlay(){
   if(!AU.el||document.hidden||state==='pause'||SET.music<=0)return;
   if(AU.el.paused){const p=AU.el.play();p&&p.catch&&p.catch(()=>{})}
@@ -291,7 +268,7 @@ function ui(){
   againBtn.hidden=!(state==='over'&&performance.now()-overAt>450);
   menu.hidden=state!=='pause';
 }
-function begin(){reset();state='run';AU.looped=false;AU.lastCt=0;if(AU.el){try{AU.el.currentTime=0;AU.el.playbackRate=1}catch(e){}}ui()}
+function begin(){reset();state='run';if(AU.el){try{AU.el.currentTime=0}catch(e){}}ui()}
 function goFull(){
   // 手機上試著進全螢幕並鎖橫向（瀏覽器不支援或不允許就算了）
   try{const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;
@@ -329,8 +306,6 @@ volMusic.value=SET.music;volSfx.value=SET.sfx;
 // 滑桿的綠色填滿長度
 const fill=el=>{try{el.style.setProperty('--p',el.value+'%')}catch(e){}};fill(volMusic);fill(volSfx);
 volMusic.addEventListener('input',()=>fill(volMusic));volSfx.addEventListener('input',()=>fill(volSfx));
-const tempoSw=$('tempoSw');tempoSw.checked=!!SET.tempo;
-tempoSw.addEventListener('change',()=>{SET.tempo=tempoSw.checked;saveSet();bgmRate()});
 volMusic.addEventListener('input',()=>{SET.music=+volMusic.value;applyVol();saveSet()});
 volMusic.addEventListener('change',()=>{audioInit();if(AU.el&&SET.music>0&&AU.el.paused){const p=AU.el.play();p&&p.catch&&p.catch(()=>{})}});
 volSfx.addEventListener('input',()=>{SET.sfx=+volSfx.value;applyVol();saveSet()});
@@ -478,7 +453,6 @@ function loop(t){
   if(flash>0)flash-=dt;
   if(state==='over'&&againBtn.hidden&&t-overAt>450)ui();
   draw();
-  bgmRate();
   requestAnimationFrame(loop);
 }
 
