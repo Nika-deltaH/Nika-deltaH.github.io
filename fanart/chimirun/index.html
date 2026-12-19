@@ -262,7 +262,10 @@ volMusic.addEventListener('input',()=>{SET.music=+volMusic.value;applyVol();save
 volMusic.addEventListener('change',()=>{audioInit();if(AU.el&&SET.music>0&&AU.el.paused){const p=AU.el.play();p&&p.catch&&p.catch(()=>{})}});
 volSfx.addEventListener('input',()=>{SET.sfx=+volSfx.value;applyVol();saveSet()});
 volSfx.addEventListener('change',()=>{audioInit();play('jump')});
-addEventListener('pointerup',release);addEventListener('pointercancel',release);
+addEventListener('pointerup',release);
+// iPhone 只在「手指放開」時才允許開始播放聲音（按下去那一下不算），所以放開時再開一次聲音
+const unlock=e=>{if(e.target&&e.target.closest&&e.target.closest('#menu'))return;audioInit()};
+addEventListener('pointerup',unlock);addEventListener('touchend',unlock,{passive:true});addEventListener('pointercancel',release);
 const JUMPKEYS=['Space','ArrowUp','KeyW','Enter'];
 addEventListener('keydown',e=>{
   if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();state==='run'?pause():state==='pause'&&!setPanel.hidden?(setPanel.hidden=true,pausePanel.hidden=false):resume();return}
