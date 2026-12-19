@@ -170,25 +170,32 @@ try{Object.assign(SET,JSON.parse(localStorage.getItem('chimirun-settings')||'{}'
 function saveSet(){try{localStorage.setItem('chimirun-settings',JSON.stringify(SET))}catch(e){}}
 
 // 聲音：音效用 Web Audio 即時合成（方波、三角波）；音樂是同資料夾的 bgm.mp3（ChimiPicnic），用 audio 元素串流循環播放
-const AU={ctx:null,sfx:null,mus:null,el:null,duck:1};
+const AU={ctx:null,sfx:null,el:null};
 function audioInit(){
-  if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume();bgmPlay();return}
-  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-  AU.ctx=new C();AU.sfx=AU.ctx.createGain();AU.mus=AU.ctx.createGain();
-  AU.sfx.connect(AU.ctx.destination);AU.mus.connect(AU.ctx.destination);
-  try{
-    AU.el=new Audio('bgm.mp3');AU.el.loop=true;AU.el.preload='auto';AU.el.setAttribute('playsinline','');
-    // 接進 Web Audio 才能在 iPhone 上調音量；接不上就用 audio 元素自己的音量
-    try{AU.ctx.createMediaElementSource(AU.el).connect(AU.mus);AU.routed=true}catch(e){AU.routed=false}
-  }catch(e){AU.el=null}
+  // iPhone：把網頁聲音設成「播放」類，靜音開關打開時音樂和音效也聽得到（舊版 iOS 沒有這個設定就略過）
+  try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+  if(!AU.el){
+    // 音樂直接用 audio 元素播放，不接進 Web Audio：iPhone 上接進去常常會變成沒聲音
+    try{AU.el=new Audio('bgm.mp3');AU.el.loop=true;AU.el.preload='auto';AU.el.setAttribute('playsinline','')}catch(e){AU.el=null}
+  }
+  if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume()}
+  else{
+    const C=window.AudioContext||window.webkitAudioContext;
+    if(C){AU.ctx=new C();AU.sfx=AU.ctx.createGain();AU.sfx.connect(AU.ctx.destination)}
+  }
   applyVol();bgmPlay();
 }
-function bgmPlay(){if(AU.el&&AU.el.paused&&!document.hidden){const p=AU.el.play();p&&p.catch&&p.catch(()=>{})}}
+function bgmPlay(){
+  if(!AU.el||document.hidden||state==='pause'||SET.music<=0)return;
+  if(AU.el.paused){const p=AU.el.play();p&&p.catch&&p.catch(()=>{})}
+}
 function applyVol(){
-  if(!AU.ctx)return;const t=AU.ctx.currentTime;
-  AU.sfx.gain.setTargetAtTime((SET.sfx/100)*0.9,t,0.02);
-  const mv=(SET.music/100)*0.7*AU.duck;
-  if(AU.routed)AU.mus.gain.setTargetAtTime(mv,t,0.05);else if(AU.el)AU.el.volume=Math.min(1,mv);
+  if(AU.ctx)AU.sfx.gain.setTargetAtTime((SET.sfx/100)*0.9,AU.ctx.currentTime,0.02);
+  if(AU.el){
+    // iPhone 不能用程式調 audio 的音量（只能靠手機音量鍵），所以音樂調到 0 就直接停
+    AU.el.volume=Math.min(1,(SET.music/100)*0.8);
+    if(SET.music<=0)AU.el.pause();
+  }
 }
 function tone(type,f0,f1,at,dur,vol){
   const c=AU.ctx,o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;
@@ -227,8 +234,8 @@ function goFull(){
   try{const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;
     if(rq&&!document.fullscreenElement){const pr=rq.call(el);pr&&pr.then&&pr.then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})}}catch(e){}
 }
-function pause(){if(state!=='run')return;state='pause';holding=false;pausePanel.hidden=false;setPanel.hidden=true;AU.duck=0.35;applyVol();ui()}
-function resume(){if(state!=='pause')return;state='run';last=performance.now();AU.duck=1;applyVol();audioInit();ui();stage.focus({preventScroll:true})}
+function pause(){if(state!=='run')return;state='pause';holding=false;pausePanel.hidden=false;setPanel.hidden=true;AU.el&&AU.el.pause();ui()}
+function resume(){if(state!=='pause')return;state='run';last=performance.now();ui();audioInit();stage.focus({preventScroll:true})}
 
 function press(){
   if(state==='ready'){begin();buffer=0.15;holding=true;return}
@@ -252,6 +259,7 @@ tap($('backBtn'),()=>{setPanel.hidden=true;pausePanel.hidden=false});
 tap(againBtn,()=>{audioInit();press();release()});
 volMusic.value=SET.music;volSfx.value=SET.sfx;
 volMusic.addEventListener('input',()=>{SET.music=+volMusic.value;applyVol();saveSet()});
+volMusic.addEventListener('change',()=>{audioInit();if(AU.el&&SET.music>0&&AU.el.paused){const p=AU.el.play();p&&p.catch&&p.catch(()=>{})}});
 volSfx.addEventListener('input',()=>{SET.sfx=+volSfx.value;applyVol();saveSet()});
 volSfx.addEventListener('change',()=>{audioInit();play('jump')});
 addEventListener('pointerup',release);addEventListener('pointercancel',release);
@@ -261,7 +269,7 @@ addEventListener('keydown',e=>{
   if(JUMPKEYS.includes(e.code)&&!(e.target&&e.target.tagName==='INPUT')&&!(e.target&&e.target.tagName==='BUTTON'&&state==='pause')){e.preventDefault();if(!e.repeat){audioInit();press()}}
 });
 addEventListener('keyup',e=>{if(JUMPKEYS.includes(e.code))release()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();AU.el&&AU.el.pause()}else if(AU.ctx){AU.ctx.resume();bgmPlay()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();AU.el&&AU.el.pause()}else if(AU.ctx)AU.ctx.resume()});
 
 function spawn(){
   const sc=score(),lvl=sc<120?0:sc<350?1:2,Z=ZONES[zoneAt(dist+W)];
