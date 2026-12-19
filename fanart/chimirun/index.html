@@ -346,7 +346,8 @@ function hurt(){
 
 function step(dt){
   run+=dt;
-  speed=Math.min(300,115+run*3.2);
+  // 速度：前 58 秒從 115 加到 300，之後不設上限，每秒再慢慢加 1.2（3 分鐘約 445、5 分鐘約 590）
+  speed=run<58?115+run*3.2:300+(run-58)*1.2;
   const dx=speed*dt;dist+=dx;bgX+=dx*0.25;
   inv=Math.max(0,inv-dt);
   // 跳躍：按下前一點點也算（緩衝），剛離地一點點也還能跳
