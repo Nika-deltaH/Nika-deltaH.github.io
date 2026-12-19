@@ -113,8 +113,8 @@ function resize(){
   const pad=k=>cs?parseFloat(cs[k])||0:0;
   hudL=4+Math.ceil((rot?pad('paddingTop'):pad('paddingLeft'))*d/S);
   hudR=6+Math.ceil((8+44+(rot?pad('paddingBottom'):pad('paddingRight')))*d/S);
-  // 主角離左邊緣留一點距離（有瀏海那側再多讓一些）
-  P.x=50+(hudL-4);
+  // 主角離左邊緣大約一個身體寬（24 px），有瀏海那側再多讓一些
+  P.x=24+(hudL-4);
   ctx.imageSmoothingEnabled=false;
   draw();bgDue=0.1;
 }
