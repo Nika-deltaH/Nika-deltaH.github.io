@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ChimiRun">
-<meta name="theme-color" content="#2f3547">
+<meta name="theme-color" content="#dff6f5">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>ChimiRun</title>
@@ -18,7 +18,7 @@
 <style>
 :root{color-scheme:light;--deep:#434a5f;--ink:#fff;--pix:'Pixelify Sans',system-ui,sans-serif}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;background:#2f3547;overflow:hidden;overscroll-behavior:none}
+html,body{height:100%;margin:0;background:#dff6f5;overflow:hidden;overscroll-behavior:none}
 #stage{position:fixed;inset:0;background:#dff6f5;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer;outline:none}
 canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
 button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -116,7 +116,7 @@ function resize(){
   // 主角離左邊緣大約一個身體寬（24 px），有瀏海那側再多讓一些
   P.x=24+(hudL-4);
   ctx.imageSmoothingEnabled=false;
-  draw();bgDue=0.1;
+  draw();
 }
 
 // 擺在地上的障礙物：sheet、圖塊（由上往下）、碰撞框 [x,y,w,h]（相對於最上面那格的左上角）
@@ -222,30 +222,11 @@ const SFX={
 function play(n){if(AU.ctx&&AU.ctx.state==='running'&&SET.sfx>0)SFX[n]()}
 window.claude?.hot?.snapshot?.(()=>({best}));
 
-function skyBg(){try{document.body.style.background=ZONES[curZone].sky}catch(e){}bgDue=0.05}
-// 螢幕上下（瀏海、底部橫條）網頁畫不到，只露出頁面底色。這裡把遊戲畫面最邊緣那幾格的顏色拉長，
-// 做成頁面底色的漸層，看起來就像地板和天空一直延伸到螢幕邊緣
-let bgDue=0.3;
-function edgeBg(){
-  try{
-    const w=cv.width,h=cv.height;if(!w||!h||!ctx.getImageData)return;
-    const cw=Math.min(w,18*S),img=ctx.getImageData(0,0,cw,h).data,step=Math.max(1,Math.floor(S/2));
-    const rows=[];
-    for(let y=0;y<h;y+=step){
-      const cnt={};let best=null,bn=0;
-      for(let x=0;x<cw;x+=step){const i=(y*cw+x)*4,k=img[i]+','+img[i+1]+','+img[i+2];const n=(cnt[k]||0)+1;cnt[k]=n;if(n>bn){bn=n;best=k}}
-      rows.push([y,best]);
-    }
-    const d=window.devicePixelRatio||1,rot=!!(window.matchMedia&&matchMedia('(orientation:portrait) and (pointer:coarse)').matches);
-    const sf=$('safe').getBoundingClientRect(),full=rot?sf.width:sf.height;
-    const stops=[];let i=0;
-    while(i<rows.length){let j=i;while(j+1<rows.length&&rows[j+1][1]===rows[i][1])j++;
-      const y0=rows[i][0]/d,y1=Math.min(h,rows[j][0]+step)/d,c='rgb('+rows[i][1]+')';
-      if(rot)stops.push([full-y1,full-y0,c]);else stops.push([y0,y1,c]);i=j+1}
-    stops.sort((a,b)=>a[0]-b[0]);
-    const g=stops.map(s=>s[2]+' '+s[0].toFixed(1)+'px '+s[1].toFixed(1)+'px').join(',');
-    document.body.style.background='linear-gradient('+(rot?'to right':'to bottom')+','+g+')';
-  }catch(e){}
+// 螢幕上下（瀏海、底部橫條）網頁畫不到，iPhone 會用頁面底色或 theme-color 填，所以兩個都跟著目前天空換色
+function skyBg(){
+  const c=ZONES[curZone].sky;
+  try{document.body.style.background=c;document.documentElement.style.background=c}catch(e){}
+  try{const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c)}catch(e){}
 }
 function reset(){
   obs=[];foods=[];pops=[];dist=0;speed=115;run=0;next=140;buffer=0;newBest=false;flash=0;
@@ -439,8 +420,6 @@ function loop(t){
   if(flash>0)flash-=dt;
   if(state==='over'&&againBtn.hidden&&t-overAt>450)ui();
   draw();
-  // 換區淡入完、或畫面大小改變後，更新一次螢幕上下的延伸底色
-  if(bgDue>0){bgDue-=dt;if(bgDue<=0){if(blend>=1){edgeBg();bgDue=-1}else bgDue=0.05}}
   requestAnimationFrame(loop);
 }
 
@@ -449,7 +428,7 @@ function boot(d){
   let n=0;const keys=Object.keys(IMG);for(const k of keys)if(IMG[k].complete)n++;else IMG[k].onload=()=>{if(++n===keys.length)resize()};
   const ro=new ResizeObserver(resize);ro.observe(cv);if($('safe'))ro.observe($('safe'));addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,250));
   resize();ui();
-  window.__runner={get state(){return state},get score(){return score()},get speed(){return speed},get obs(){return obs},get foods(){return foods},get hp(){return hp},get zone(){return curZone},P,press,release,KINDS,audioInit,play,pause,resume,AU,SET,edgeBg};
+  window.__runner={get state(){return state},get score(){return score()},get speed(){return speed},get obs(){return obs},get foods(){return foods},get hp(){return hp},get zone(){return curZone},P,press,release,KINDS,audioInit,play,pause,resume,AU,SET};
   requestAnimationFrame(t=>{last=t;loop(t)});
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
