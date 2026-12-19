@@ -40,7 +40,7 @@ button:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}
 #setPanel .icon{width:52px;height:52px;align-self:center}
 /* 手機直拿時（或 App 不跟著轉）：整個遊戲轉 90 度，直接用橫向畫面玩，把手機往左轉就是正的 */
 @media (orientation:portrait) and (pointer:coarse){
-  #stage,#menu{inset:auto;top:0;left:0;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+  #stage,#menu{inset:auto;top:0;left:0;width:100vh;width:var(--fh,100dvh);height:var(--fw,100vw);transform-origin:0 0;transform:translateX(var(--fw,100vw)) rotate(90deg)}
   #pauseBtn{top:8px;right:calc(8px + env(safe-area-inset-bottom))}
   #start{bottom:14px}
 }
@@ -74,7 +74,7 @@ button:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}
     <button id="backBtn" class="icon" aria-label="返回"><svg><use href="#i-back"/></svg></button>
   </div>
 </div>
-<div id="safe" style="position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)"></div>
+<div id="safe" style="position:fixed;inset:0;box-sizing:border-box;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)"></div>
 <script>
 {
 // 素材圖：base 地形 18px（每列 20 格）、角色 24px（每列 9 格）、背景 24px（每列 8 格）、擴充包 18px（每列 16 格）
@@ -93,7 +93,14 @@ const chr=(i,x,y)=>ctx.drawImage(IMG.chars,(i%9)*24,Math.floor(i/9)*24,24,24,Mat
 const bgt=(i,x,y)=>ctx.drawImage(IMG.bgs,(i%8)*24,Math.floor(i/8)*24,24,24,Math.round(x),Math.round(y),24,24);
 
 let S=3,W=240,H=144,GY=114,hudL=4,hudR=6;
+// 量整個螢幕實際可畫的大小（含瀏海和底部橫條的位置），轉 90 度時用這個尺寸鋪滿，不用 vh（iPhone 首頁 App 的 vh 會少掉上下兩條）
+function fitScreen(){
+  const sf=$('safe');if(!sf||!sf.getBoundingClientRect)return;
+  const b=sf.getBoundingClientRect();if(!b.width||!b.height)return;
+  try{const st=document.documentElement.style;st.setProperty('--fw',b.width+'px');st.setProperty('--fh',b.height+'px')}catch(e){}
+}
 function resize(){
+  fitScreen();
   // 畫面可能被轉 90 度，所以用版面尺寸（clientWidth），不用轉過之後的外框
   const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
   const cw=cv.clientWidth||r.width,ch=cv.clientHeight||r.height;
@@ -215,9 +222,10 @@ const SFX={
 function play(n){if(AU.ctx&&AU.ctx.state==='running'&&SET.sfx>0)SFX[n]()}
 window.claude?.hot?.snapshot?.(()=>({best}));
 
+function skyBg(){try{document.body.style.background=ZONES[curZone].sky}catch(e){}}
 function reset(){
   obs=[];foods=[];pops=[];dist=0;speed=115;run=0;next=140;buffer=0;newBest=false;flash=0;
-  hp=6;inv=0;curZone=prevZone=0;blend=1;
+  hp=6;inv=0;curZone=prevZone=0;blend=1;skyBg();
   P.y=GY;P.vy=0;P.ground=true;P.coyote=0;
   clouds=[0,1,2].map(i=>({x:40+i*130+Math.random()*40,y:26+Math.random()*28,n:1+Math.floor(Math.random()*2)}));
 }
@@ -339,7 +347,7 @@ function step(dt){
   });
   // 換區
   const z=zoneAt(dist+P.x);
-  if(z!==curZone){prevZone=curZone;curZone=z;blend=0}
+  if(z!==curZone){prevZone=curZone;curZone=z;blend=0;skyBg()}
   blend=Math.min(1,blend+dt*1.2);
   if(inv<=0)for(const o of obs)if(!o.hit&&hit(o)){o.hit=true;hurt();break}
 }
@@ -412,7 +420,7 @@ function loop(t){
 function boot(d){
   loadBest(d);reset();
   let n=0;const keys=Object.keys(IMG);for(const k of keys)if(IMG[k].complete)n++;else IMG[k].onload=()=>{if(++n===keys.length)resize()};
-  const ro=new ResizeObserver(resize);ro.observe(cv);
+  const ro=new ResizeObserver(resize);ro.observe(cv);if($('safe'))ro.observe($('safe'));addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,250));
   resize();ui();
   window.__runner={get state(){return state},get score(){return score()},get speed(){return speed},get obs(){return obs},get foods(){return foods},get hp(){return hp},get zone(){return curZone},P,press,release,KINDS,audioInit,play,pause,resume,AU,SET};
   requestAnimationFrame(t=>{last=t;loop(t)});
